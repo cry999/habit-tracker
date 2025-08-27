@@ -1,2 +1,35 @@
 specification {
+  element system
+  element actor
+}
+
+model {
+  actor user {
+    description "A user of the system"
+  }
+
+  system habitTracker {
+    description "A system to track user habits"
+  }
+
+  user -> habitTracker "Uses" {
+    description "''
+    - 習慣を登録する
+    - 習慣の記録をする
+      - やった・やっていないの2値
+      - どれくらいやったのか（走った距離・覚えた単語など）
+    - 習慣の記録を確認する
+      - 連続日数
+      - 合計(週・月・年)
+      - 平均(週・月・年)
+    ''"
+  }
+}
+
+views {
+  view index {
+    description "System Context Diagram for Habit Tracker"
+    link https://www.figma.com/design/REZ6CmoD5KwZClqFUX2Hyv/Habit-Tracker?node-id=0-1&p=f&t=098t3haHoDnQSf9P-0
+    include *
+  }
 }
